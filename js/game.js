@@ -1019,7 +1019,20 @@
   ['hud', 'scoreVal', 'bestVal', 'combo', 'goal', 'titleScreen', 'overScreen', 'overReason',
    'finalScore', 'finalBest', 'newBest', 'reviveBtn', 'pilot', 'hardToggle', 'mute']
     .forEach(function (id) { els[id] = document.getElementById(id); });
-  els.pilot.textContent = 'Pilot: ' + window.Platform.getPlayer().name;
+  function syncPlatformUI() {
+    var p = window.Platform.getPlayer();
+    els.pilot.textContent = 'Pilot: ' + p.name +
+      (window.Platform.mode === 'cherry' ? '' : ' \u00b7 preview');
+    document.querySelectorAll('.skin').forEach(function (b) {
+      var itemId = { batik: 'skin_batik', garuda: 'skin_garuda', neon: 'skin_neon' }[b.dataset.skin];
+      var tag = b.querySelector('.price');
+      if (tag) tag.textContent = itemId ? window.Platform.priceTag(itemId) : 'FREE';
+    });
+    syncHardUI();
+    els.reviveBtn.textContent = 'REVIVE \u2014 FRESH KITE \u00b7 ' +
+      window.Platform.priceTag('revive');
+  }
+  window.Platform.onPlayer(syncPlatformUI);
   els.bestVal.textContent = best;
 
   // build bouncing title letters
@@ -1045,7 +1058,8 @@
     });
   }
   function syncHardUI() {
-    els.hardToggle.textContent = 'STORM MODE: ' + (hard ? 'ON x2' : 'OFF');
+    els.hardToggle.textContent = 'STORM MODE: ' + (hard ? 'ON x2'
+      : 'OFF \u00b7 ' + window.Platform.priceTag('hard_mode'));
     els.hardToggle.classList.toggle('on', hard);
   }
   function syncGoalUI() {
@@ -1056,7 +1070,7 @@
     var g = GOALS[goalIdx];
     els.goal.innerHTML = '&#127919; ' + g.text + ' &nbsp;<b>' + g.prog() + '</b>';
   }
-  syncSkinUI(); syncHardUI();
+  syncSkinUI(); syncHardUI(); syncPlatformUI();
 
   document.querySelectorAll('.skin').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -1071,7 +1085,8 @@
         var hp = heroPos(performance.now() / 1000);
         burst(hp.x, hp.y, TAIL_COLS, 14, 190);
       };
-      if (itemId) window.Platform.purchase(itemId).then(apply); else apply();
+      if (itemId) window.Platform.purchase(itemId).then(function (ok) { if (ok) apply(); });
+      else apply();
     });
   });
   els.hardToggle.addEventListener('click', function () {
@@ -1081,7 +1096,8 @@
       localStorage.setItem('adu-layangan.hard', hard ? '1' : '0');
       syncHardUI(); AudioSys.pop();
     };
-    if (!hard) window.Platform.purchase('hard_mode').then(flip); else flip();
+    if (!hard) window.Platform.purchase('hard_mode').then(function (ok) { if (ok) flip(); });
+    else flip();
   });
   els.mute.addEventListener('click', function (ev) {
     ev.stopPropagation();
@@ -1152,7 +1168,8 @@
     resetRun();
   });
   els.reviveBtn.addEventListener('click', function () {
-    window.Platform.purchase('revive').then(function () {
+    window.Platform.purchase('revive').then(function (ok) {
+      if (!ok) return;
       revived = true;
       enemies = [];
       tension = 0.55; danger = 0; theta = 0; omega = 0.45;

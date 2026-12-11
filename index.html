@@ -47,8 +47,9 @@
   .spacer { flex:1; }
   .label { font-size:11px; font-weight:800; letter-spacing:2.5px; opacity:.95; text-shadow:0 2px 6px rgba(0,0,0,.65); margin-bottom:8px; }
   #skins { display:flex; gap:13px; justify-content:center; margin-bottom:14px; }
-  .skin { width:64px; height:80px; border-radius:15px; border:3px solid rgba(255,255,255,.4); background:rgba(8,15,34,.5); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; color:#fff; font-family:inherit; transition:transform .12s; }
+  .skin { width:64px; height:92px; border-radius:15px; border:3px solid rgba(255,255,255,.4); background:rgba(8,15,34,.5); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; color:#fff; font-family:inherit; transition:transform .12s; }
   .skin span { font-size:10px; font-weight:800; letter-spacing:.6px; }
+  .skin .price { font-size:9.5px; color:#ffd23f; letter-spacing:.4px; }
   .skin.sel { border-color:#ffd23f; background:rgba(120,72,0,.6); transform:translateY(-4px) scale(1.06); }
   .skin:active { transform:scale(.94); }
   #hardToggle { margin-bottom:16px; }
@@ -93,18 +94,22 @@
         <button class="skin sel" data-skin="classic">
           <svg width="34" height="42" viewBox="0 0 34 42"><polygon points="17,1 33,17 17,41 1,17" fill="#e63946"/><polygon points="17,1 33,17 17,17" fill="#ffd23f" opacity=".9"/><polygon points="1,17 17,17 17,41" fill="#ffffff" opacity=".92"/><polygon points="17,17 33,17 17,41" fill="#118ab2"/></svg>
           <span>CLASSIC</span>
+          <span class="price"></span>
         </button>
         <button class="skin" data-skin="batik">
           <svg width="34" height="42" viewBox="0 0 34 42"><polygon points="17,1 33,17 17,41 1,17" fill="#8a4b16"/><circle cx="17" cy="14" r="5" fill="none" stroke="#f5c542" stroke-width="2"/><circle cx="11" cy="24" r="3.4" fill="none" stroke="#f5c542" stroke-width="1.6"/><circle cx="23" cy="24" r="3.4" fill="none" stroke="#f5c542" stroke-width="1.6"/></svg>
           <span>BATIK</span>
+          <span class="price"></span>
         </button>
         <button class="skin" data-skin="garuda">
           <svg width="34" height="42" viewBox="0 0 34 42"><polygon points="17,1 33,17 17,41 1,17" fill="#ffc300"/><path d="M17 8 L21 15 L30 12 L23 19 L26 27 L17 22 L8 27 L11 19 L4 12 L13 15 Z" fill="#5a3a00"/></svg>
           <span>GARUDA</span>
+          <span class="price"></span>
         </button>
         <button class="skin" data-skin="neon">
           <svg width="34" height="42" viewBox="0 0 34 42"><polygon points="17,1 33,17 17,41 1,17" fill="#141b4d" stroke="#22d3ee" stroke-width="2"/><polygon points="17,7 27,17 17,34 7,17" fill="none" stroke="#f472b6" stroke-width="1.8"/></svg>
           <span>NEON</span>
+          <span class="price"></span>
         </button>
       </div>
       <button class="btn secondary" id="hardToggle">STORM MODE: OFF</button>
@@ -126,7 +131,7 @@
     </div>
   </div>
 </div>
-<script src="js/platform.js?v=2"></script>
-<script src="js/game.js?v=2"></script>
+<script src="js/platform.js?v=3"></script>
+<script src="js/game.js?v=3"></script>
 </body>
 </html>

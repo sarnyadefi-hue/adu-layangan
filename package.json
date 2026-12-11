@@ -1,0 +1,13 @@
+{
+  "name": "adu-layangan",
+  "private": true,
+  "version": "1.0.0",
+  "description": "One-touch kite duels over a kampung skyline. Cherry Fun mini app.",
+  "scripts": {
+    "build:cherry": "esbuild src/cherry-entry.js --bundle --minify --format=iife --target=es2020 --outfile=js/cherry.js"
+  },
+  "devDependencies": {
+    "@cherrydotfun/miniapp-sdk": "^0.1.24",
+    "esbuild": "^0.25.0"
+  }
+}
