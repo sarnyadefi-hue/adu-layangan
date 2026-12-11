@@ -19,7 +19,7 @@
     skin_batik: { label: 'Batik skin', priceUsd: 0.5 },
     skin_garuda: { label: 'Garuda skin', priceUsd: 0.5 },
     skin_neon: { label: 'Neon Night skin', priceUsd: 0.5 },
-    hard_mode: { label: 'Angin Badai mode', priceUsd: 0.5 }
+    hard_mode: { label: 'Storm Mode', priceUsd: 0.5 }
   };
 
   window.Platform = {
